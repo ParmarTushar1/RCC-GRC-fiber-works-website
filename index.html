@@ -1,1300 +1,1331 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Kamlesh Dhariya | Architectural RCC, GRC & Fiber Works</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Security: only this page, Google Fonts and Unsplash images may load. No external scripts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Google Fonts: Cormorant Garamond for luxury titles & Plus Jakarta Sans for body -->
+  <title>Kamlesh Dhariya | Architectural RCC, GRC &amp; Fiber Works</title>
+  <meta name="description" content="Kamlesh Dhariya – 16+ years of architectural RCC, GRC and fiber works. 1000+ custom designs: GRC jalis, Roman columns, facades, cornices and pre-cast temple domes.">
+  <meta name="theme-color" content="#080b10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kamlesh Dhariya | Architectural RCC, GRC &amp; Fiber Works">
+  <meta property="og:description" content="1000+ custom designs and 450+ projects in GRC, RCC and fiber architecture.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              dark: '#060a10',
-              navy: '#0b1320',
-              card: 'rgba(15, 23, 38, 0.75)',
-              gold: '#dfa14f',
-              goldLight: '#f5c879',
-              goldDark: '#b97a2e',
-              silver: '#9cb1c5',
-              green: '#126b35',
-              greenLight: '#168040'
-            }
-          },
-          fontFamily: {
-            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
   <style>
-    /* Custom Theme Styles matching exact web & mobile responsive standards */
-    body {
-      background-color: #060a10;
-      color: #f1f5f9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+/* =========================================================
+   Kamlesh Dhariya – Architectural RCC, GRC & Fiber Works
+   Plain CSS (no Tailwind CDN). Mobile first.
+   ========================================================= */
 
-    /* Custom Glassmorphism Cards */
-    .glass-card {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+:root {
+  --bg: #080b10;
+  --bg-2: #0c1118;
+  --surface: #111824;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #eef2f6;
+  --soft: #c6ced8;
+  --muted: #95a1b0;
+  --faint: #67727f;
+  --gold: #dfa14f;
+  --gold-2: #f3c983;
+  --gold-3: #b97a2e;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --container: 1240px;
+  --header-h: 72px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-    .glass-card-hover {
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .glass-card-hover:hover {
-      border-color: rgba(223, 161, 79, 0.5);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px -10px rgba(223, 161, 79, 0.25);
-    }
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+body.no-scroll { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.1; }
+p, dl, dd { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--gold); color: #000; }
 
-    /* Gold Metallic Gradient Text */
-    .gold-text-gradient {
-      background: linear-gradient(135deg, #fbe3b5 0%, #dfa14f 50%, #b97a2e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico {
+  width: 1.15em; height: 1.15em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
 
-    /* Gold Metallic Button */
-    .btn-gold {
-      background: linear-gradient(135deg, #e5ab5a 0%, #dfa14f 50%, #b87a2c 100%);
-      color: #060a10;
-      font-weight: 700;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 20px rgba(223, 161, 79, 0.3);
-    }
-    .btn-gold:hover {
-      background: linear-gradient(135deg, #f0b96b 0%, #e8ad5a 50%, #c98835 100%);
-      box-shadow: 0 6px 28px rgba(223, 161, 79, 0.5);
-      transform: translateY(-2px);
-    }
+.skip-link {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 100;
+  padding: 0.6rem 1rem; border-radius: 10px; background: var(--gold); color: #000; font-weight: 700;
+  transform: translateY(-200%); transition: transform 0.2s;
+}
+.skip-link:focus { transform: none; }
 
-    /* WhatsApp Green Button */
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #126b35 0%, #0d5428 100%);
-      border: 1px solid rgba(34, 197, 94, 0.4);
-      color: #ffffff;
-      font-weight: 600;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 18px rgba(21, 128, 61, 0.35);
-    }
-    .btn-whatsapp:hover {
-      background: linear-gradient(135deg, #168040 0%, #0f612f 100%);
-      border-color: rgba(34, 197, 94, 0.7);
-      box-shadow: 0 6px 24px rgba(34, 197, 94, 0.45);
-      transform: translateY(-2px);
-    }
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+@media (min-width: 768px) { .container { width: min(100% - 4rem, var(--container)); } }
 
-    /* Catalog Translucent Dark Glass Button */
-    .btn-catalog {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #f1f5f9;
-      font-weight: 600;
-      backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
-    }
-    .btn-catalog:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-2px);
-    }
+.section { padding-block: clamp(4rem, 9vw, 7rem); }
+.section-alt { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-block: 1px solid var(--line); }
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 1.5rem; margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+}
+.eyebrow::after { content: ""; width: 2.5rem; height: 1px; background: currentColor; opacity: 0.6; }
+.h2 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 500; letter-spacing: -0.01em; }
+.section-sub { margin-top: 0.8rem; max-width: 36rem; color: var(--muted); font-size: 0.95rem; }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #060a10;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #dfa14f;
-    }
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 48px; padding: 0.8rem 1.4rem; border-radius: 12px;
+  font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, border-color 0.25s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-gold {
+  background: linear-gradient(135deg, #e9b264, var(--gold) 50%, var(--gold-3));
+  color: #0a0d12; font-weight: 700; box-shadow: 0 8px 24px -8px rgba(223, 161, 79, 0.6);
+}
+.btn-gold:hover { box-shadow: 0 12px 30px -8px rgba(223, 161, 79, 0.8); }
+.btn-whatsapp {
+  background: linear-gradient(135deg, #1a8a4a, #126b35);
+  border: 1px solid rgba(34, 197, 94, 0.35); color: #fff;
+}
+.btn-whatsapp:hover { box-shadow: 0 10px 26px -8px rgba(34, 197, 94, 0.55); }
+.btn-ghost { border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); }
+.btn-ghost:hover { border-color: rgba(223, 161, 79, 0.6); background: rgba(223, 161, 79, 0.08); }
+.btn-ghost .ico { color: var(--gold); }
+.btn-sm { min-height: 40px; padding: 0.5rem 1rem; font-size: 0.82rem; }
+.btn-block { width: 100%; }
 
-    /* Horizontal Hide Scrollbar for Cards */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+.icon-btn {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line-2);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.icon-btn:hover { background: var(--gold); border-color: var(--gold); color: #000; }
 
-    /* Left-to-Right Continuous Infinite Scroll Marquee */
-    @keyframes scrollLeftToRight {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(0%);
-      }
-    }
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: var(--header-h);
+  background: rgba(8, 11, 16, 0.72); border-bottom: 1px solid transparent;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.site-header.is-scrolled { background: rgba(8, 11, 16, 0.94); border-color: var(--line); }
+.header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.7rem; }
+.brand-mark { width: 32px; height: 32px; color: var(--gold); flex: none; }
+.brand-name { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.14em; line-height: 1; }
+.brand-tag { display: block; margin-top: 0.35rem; font-size: 0.56rem; font-weight: 600; letter-spacing: 0.26em; color: var(--muted); }
+.nav, .header-actions { display: none; }
+.nav a { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); transition: color 0.2s; }
+.nav a:hover { color: var(--gold); }
+.menu-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  border-radius: 12px; border: 1px solid var(--line-2);
+}
+.menu-btn .ico { width: 22px; height: 22px; }
 
-    .animate-marquee-right {
-      display: flex;
-      width: max-content;
-      animation: scrollLeftToRight 35s linear infinite;
-    }
+.mobile-menu {
+  position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0; z-index: 39; overflow-y: auto;
+  padding: 1rem 1.25rem 8rem; background: rgba(8, 11, 16, 0.98);
+}
+.mobile-link { display: block; padding: 1rem 0.25rem; border-bottom: 1px solid var(--line); font-size: 1.1rem; font-weight: 500; }
+.mobile-link:hover { color: var(--gold); }
+.mobile-actions { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
 
-    .animate-marquee-right.paused {
-      animation-play-state: paused;
-    }
+@media (min-width: 960px) {
+  .nav { display: flex; gap: 2.25rem; }
+  .header-actions { display: flex; gap: 0.6rem; }
+  .menu-btn, .mobile-menu { display: none !important; }
+}
 
-    .marquee-container:hover .animate-marquee-right {
-      animation-play-state: paused;
-    }
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: calc(var(--header-h) + 2.5rem) 0 3.5rem; overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 85% 15%, rgba(223, 161, 79, 0.13), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, rgba(32, 66, 112, 0.28), transparent 70%);
+}
+.hero-grid {
+  position: relative; display: grid; gap: 2.25rem;
+  grid-template-areas: "copy" "media" "stats";
+}
+.hero-copy { grid-area: copy; }
+.mosaic { grid-area: media; }
+.stats { grid-area: stats; }
+
+.hero h1 { font-family: var(--serif); font-size: clamp(2.7rem, 6.4vw, 5rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.015em; }
+.hero h1 span, .hero h1 em { display: block; }
+.hero h1 em {
+  font-style: normal; font-weight: 700;
+  background: linear-gradient(135deg, #fbe3b5, var(--gold) 50%, var(--gold-3));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { margin-top: 1.25rem; max-width: 34rem; color: var(--soft); font-size: clamp(0.98rem, 1.4vw, 1.1rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+.hero-actions .btn { flex: 1 1 auto; }
+
+.mosaic {
+  display: grid; gap: 0.75rem;
+  grid-template-columns: 1.3fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: clamp(340px, 78vw, 620px);
+}
+.mosaic-item { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface); }
+.mosaic-item:first-child { grid-row: span 2; }
+.mosaic-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.mosaic-item:hover img { transform: scale(1.05); }
+.mosaic-label {
+  position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.6rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.7rem; border-radius: 10px; font-size: 0.72rem; font-weight: 600;
+  background: rgba(8, 11, 16, 0.62); border: 1px solid var(--line);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.mosaic-label span:last-child { color: var(--gold-2); }
+
+.stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 32rem;
+}
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats div + div { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+.stats dd { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 700; line-height: 1; }
+.stats dt { margin-top: 0.4rem; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+
+@media (min-width: 960px) {
+  .hero { min-height: 100svh; display: flex; align-items: center; padding-bottom: 4rem; }
+  .hero-grid {
+    width: min(100% - 4rem, var(--container));
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "copy media" "stats media";
+    align-content: center; column-gap: 4rem; row-gap: 2.5rem;
+  }
+  .hero-copy { align-self: end; }
+  .stats { align-self: start; }
+  .hero-actions .btn { flex: 0 0 auto; }
+  .mosaic { height: min(72vh, 640px); }
+}
+
+/* ---------- Work gallery ---------- */
+.filters { display: flex; gap: 0.5rem; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 0.25rem; }
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 40px; padding: 0.5rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--line-2); font-size: 0.8rem; font-weight: 600; color: var(--soft);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip:hover { color: #fff; border-color: rgba(223, 161, 79, 0.55); }
+.chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #0a0d12; }
+
+.work-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.work-card { position: relative; overflow: hidden; border-radius: var(--radius-lg); background: var(--surface); isolation: isolate; }
+.work-card:has(.work-media:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+.work-media { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; }
+.work-media:focus-visible { outline: none; }
+.work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.work-card:hover .work-media img { transform: scale(1.05); }
+.work-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(5, 8, 12, 0.9));
+}
+
+.tag, .count {
+  position: absolute; top: 0.9rem; z-index: 1;
+  border-radius: 999px; background: rgba(8, 11, 16, 0.66);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.tag {
+  left: 0.9rem; padding: 0.35rem 0.8rem; border: 1px solid rgba(223, 161, 79, 0.4);
+  font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-2);
+}
+.count {
+  right: 0.9rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.65rem; font-size: 0.72rem; font-weight: 600;
+}
+.count:empty { display: none; }
+
+.work-info {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; padding: 1.25rem;
+}
+.work-info h3 { font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.65rem); font-weight: 700; }
+.work-info p { margin-top: 0.2rem; font-size: 0.8rem; color: var(--soft); }
+.work-go {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(8, 11, 16, 0.5);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.work-card:hover .work-go { background: var(--gold); border-color: var(--gold); color: #000; }
+
+@media (min-width: 600px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 320px; }
+  .work-media { aspect-ratio: auto; height: 100%; }
+}
+@media (min-width: 1024px) {
+  .work-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 290px; gap: 1.25rem; }
+  /* Feature the first design when showing all works */
+  .work-grid[data-filter="all"] .work-card:first-child { grid-column: span 2; grid-row: span 2; }
+  .work-grid[data-filter="all"] .work-card:first-child h3 { font-size: 2.2rem; }
+}
+
+/* ---------- Projects ---------- */
+.project-list {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 0.5rem;
+}
+.project-list::-webkit-scrollbar { display: none; }
+.project { scroll-snap-align: start; }
+.project-media {
+  position: relative; display: block; width: 100%; aspect-ratio: 16 / 11;
+  overflow: hidden; border-radius: var(--radius-lg); background: var(--surface);
+}
+.project-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.project:hover .project-media img { transform: scale(1.05); }
+.project-body { padding: 1.1rem 0.25rem 0; }
+.project-loc {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+}
+.project h3 { margin-top: 0.45rem; font-family: var(--serif); font-size: clamp(1.55rem, 2.4vw, 2rem); font-weight: 700; }
+.project-body > p:not(.project-loc) { margin-top: 0.45rem; max-width: 34rem; font-size: 0.9rem; color: var(--muted); }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.9rem; min-height: 32px;
+  font-size: 0.84rem; font-weight: 600; color: var(--gold-2); transition: gap 0.25s;
+}
+.link-btn:hover { gap: 0.7rem; }
+
+@media (min-width: 768px) {
+  .project-list {
+    grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1.75rem; overflow: visible;
+  }
+}
+
+/* ---------- Services ---------- */
+.services-grid { display: grid; gap: 3rem; }
+.service-list { margin-top: 2rem; }
+.service-list li + li { border-top: 1px solid var(--line); }
+.service-link {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0;
+  font-family: var(--serif); font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: 600;
+  transition: color 0.2s, padding-left 0.3s var(--ease);
+}
+.service-link small { display: block; margin-top: 0.2rem; font-family: var(--sans); font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+.service-link .ico { color: var(--gold); }
+.service-link:hover { color: var(--gold-2); padding-left: 0.5rem; }
+
+.features-title { margin-bottom: 1.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.features { display: grid; gap: 1rem; }
+.feature { padding: 1.4rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); transition: border-color 0.3s; }
+.feature:hover { border-color: rgba(223, 161, 79, 0.45); }
+.feature h4 { font-size: 1rem; font-weight: 700; }
+.feature p { margin-top: 0.35rem; font-size: 0.86rem; color: var(--muted); }
+.feature-ico {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; margin-bottom: 1rem;
+  border-radius: 12px; color: var(--gold); background: rgba(223, 161, 79, 0.1); border: 1px solid rgba(223, 161, 79, 0.25);
+}
+.feature-ico .ico { width: 20px; height: 20px; }
+
+@media (min-width: 600px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) {
+  .services-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; align-items: center; }
+}
+
+/* ---------- Contact ---------- */
+.contact-card {
+  display: grid; gap: 2.5rem; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: 28px;
+  background: linear-gradient(180deg, #111827, #0a0e15); border: 1px solid rgba(223, 161, 79, 0.25);
+}
+.contact-list { display: grid; gap: 1.1rem; margin-top: 2rem; }
+.contact-item { display: flex; align-items: center; gap: 1rem; font-weight: 500; font-size: 0.95rem; }
+.contact-item .feature-ico { margin-bottom: 0; }
+.contact-item small { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.contact-item a:hover { color: var(--gold); }
+.contact-catalog { margin-top: 2rem; }
+
+.form {
+  display: grid; gap: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--radius-lg); background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line);
+}
+.form-row { display: grid; gap: 1.1rem; }
+.field label { display: block; margin-bottom: 0.45rem; font-size: 0.8rem; font-weight: 600; color: var(--soft); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 0.75rem 1rem; border-radius: 12px;
+  border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--text);
+  font: inherit; font-size: 16px; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field select { background-color: #0f141c; }
+.field textarea { min-height: 110px; resize: vertical; }
+.field ::placeholder { color: var(--faint); }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(223, 161, 79, 0.2);
+}
+.field input:user-invalid { border-color: #e26d6d; }
+.form-note { text-align: center; font-size: 0.75rem; color: var(--faint); }
+
+@media (min-width: 600px) { .form-row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .contact-card { grid-template-columns: 5fr 6fr; gap: 4rem; align-items: center; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 3.5rem 0 calc(6.5rem + env(safe-area-inset-bottom));
+  background: #05070b; border-top: 1px solid var(--line);
+}
+.footer-grid { display: grid; gap: 2rem; }
+.footer-about { margin-top: 1rem; max-width: 22rem; font-size: 0.86rem; color: var(--muted); }
+.footer-h { margin-bottom: 1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.footer-links { display: grid; gap: 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--faint); }
+
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1.3fr; } }
+@media (min-width: 960px) { .site-footer { padding-bottom: 2rem; } }
+
+/* ---------- Mobile bottom bar ---------- */
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom));
+  background: rgba(8, 11, 16, 0.96); border-top: 1px solid var(--line);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.bottom-bar > a, .bottom-bar > button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem;
+  min-height: 52px; font-size: 0.66rem; font-weight: 600; color: #a7b1be; transition: color 0.2s;
+}
+.bottom-bar > a:hover, .bottom-bar > button:hover { color: var(--gold); }
+.bottom-bar .ico { width: 20px; height: 20px; }
+.bottom-wa { color: #4ade80 !important; }
+.bottom-wa-dot {
+  width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%;
+  margin-bottom: 0.1rem; transform: translateY(-0.6rem);
+  background: linear-gradient(135deg, #22c55e, #126b35); color: #fff;
+  border: 3px solid var(--bg); box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+}
+.bottom-wa-dot .ico { width: 24px; height: 24px; }
+.bottom-wa { justify-content: flex-end !important; }
+@media (min-width: 960px) { .bottom-bar { display: none; } }
+
+/* ---------- Photo viewer ---------- */
+dialog { padding: 0; border: 0; color: var(--text); background: transparent; max-width: none; max-height: none; }
+dialog::backdrop { background: rgba(3, 5, 8, 0.95); }
+.lightbox { width: 100%; height: 100%; margin: 0; background: #05070b; }
+.lb {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem;
+  height: 100%; max-width: 1400px; margin-inline: auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+}
+.lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.lb-title { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 700; }
+.lb-sub { margin-top: 0.2rem; font-size: 0.82rem; color: var(--gold); }
+.lb-tools { display: flex; align-items: center; gap: 0.6rem; }
+.lb-count { padding: 0.4rem 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.78rem; font-weight: 600; white-space: nowrap; }
+.lb-stage { position: relative; min-height: 0; overflow: hidden; touch-action: pan-y; }
+.lb-stage img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.25s; }
+.lb-stage img.is-loading { opacity: 0.25; }
+.lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(8, 11, 16, 0.7); }
+.lb-prev { left: 0.5rem; }
+.lb-next { right: 0.5rem; }
+.lb-foot { display: flex; flex-direction: column; gap: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.thumbs { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.thumbs::-webkit-scrollbar { display: none; }
+.thumb {
+  flex: none; width: 60px; height: 60px; overflow: hidden; border-radius: 10px;
+  border: 2px solid transparent; opacity: 0.5; transition: opacity 0.2s, border-color 0.2s;
+}
+.thumb:hover { opacity: 0.9; }
+.thumb[aria-current="true"] { border-color: var(--gold); opacity: 1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 768px) {
+  .lb { padding: 1.5rem 2rem; }
+  .lb-foot { flex-direction: row; align-items: center; justify-content: space-between; }
+  .lb-prev { left: 1rem; }
+  .lb-next { right: 1rem; }
+  .thumb { width: 68px; height: 68px; }
+}
+
+/* ---------- Catalog modal ---------- */
+.modal { width: min(100% - 2rem, 30rem); margin: auto; }
+.modal-inner {
+  position: relative; padding: 2.5rem 1.75rem 2rem; text-align: center;
+  border-radius: var(--radius-lg); background: #0f141c; border: 1px solid rgba(223, 161, 79, 0.35);
+}
+.modal-close { position: absolute; top: 0.75rem; right: 0.75rem; }
+.modal-ico {
+  width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 1.1rem;
+  border-radius: 50%; color: var(--gold); background: rgba(223, 161, 79, 0.15); border: 1px solid var(--gold);
+}
+.modal-ico .ico { width: 28px; height: 28px; }
+.modal-title { font-family: var(--serif); font-size: 2rem; font-weight: 700; }
+.modal-text { margin: 0.6rem 0 1.75rem; font-size: 0.9rem; color: var(--soft); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(5.75rem + env(safe-area-inset-bottom)); z-index: 60;
+  display: flex; align-items: center; gap: 0.75rem; width: max-content; max-width: calc(100% - 2rem);
+  padding: 0.85rem 1.1rem; border-radius: 14px; font-size: 0.86rem;
+  background: #0f141c; border: 1px solid rgba(223, 161, 79, 0.45); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+  opacity: 0; pointer-events: none; transform: translate(-50%, 1rem); transition: opacity 0.3s, transform 0.3s;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--gold); background: rgba(223, 161, 79, 0.15); }
+@media (min-width: 960px) { .toast { bottom: 2rem; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
   </style>
 </head>
-<body class="relative min-h-screen selection:bg-brand-gold selection:text-black pb-20 md:pb-0">
+<body>
 
-  <!-- MOBILE STICKY BOTTOM NAVIGATION BAR (Visible strictly on mobile screens < md breakpoint) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-[#060a10]/95 backdrop-blur-2xl border-t border-white/10 px-3 py-2 transition-all duration-300 shadow-[0_-8px_30px_rgba(0,0,0,0.8)]" id="mobileBottomBar">
-    <div class="grid grid-cols-5 items-center justify-between text-center max-w-md mx-auto">
-      
-      <!-- Nav 1: Home -->
-      <a href="#hero" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-brand-gold transition-colors group">
-        <div class="w-7 h-7 flex items-center justify-center rounded-xl group-hover:bg-brand-gold/10 transition-all">
-          <i class="fa-solid fa-house text-base"></i>
-        </div>
-        <span class="text-[10px] font-medium tracking-tight mt-0.5 group-hover:text-brand-gold">Home</span>
+  <!-- ICON SPRITE (replaces the Font Awesome CDN) -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.850.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#designs">Skip to our work</a>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Kamlesh Dhariya – back to top">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m-2 4h2m4-4h2m-2 4h2"/></svg>
+        <span>
+          <span class="brand-name">KAMLESH DHARIYA</span>
+          <span class="brand-tag">RCC • GRC • FIBER WORKS</span>
+        </span>
       </a>
 
-      <!-- Nav 2: Designs -->
-      <a href="#designs" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-brand-gold transition-colors group">
-        <div class="w-7 h-7 flex items-center justify-center rounded-xl group-hover:bg-brand-gold/10 transition-all">
-          <i class="fa-solid fa-layer-group text-base"></i>
-        </div>
-        <span class="text-[10px] font-medium tracking-tight mt-0.5 group-hover:text-brand-gold">Designs</span>
-      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#designs">Our Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#expertise">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-      <!-- Nav 3: WhatsApp Action -->
-      <a href="https://wa.me/919869719243?text=Hello%20Kamlesh%20Dhariya%20Team,%20I%20am%20interested%20in%20your%20GRC/RCC%20architectural%20designs." target="_blank" rel="noopener" class="flex flex-col items-center justify-center -mt-5 group">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#0d5428] via-[#126b35] to-[#22c55e] text-white border-2 border-brand-dark flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.5)] group-hover:scale-110 transition-transform">
-          <i class="fa-brands fa-whatsapp text-2xl"></i>
-        </div>
-        <span class="text-[10px] font-bold text-emerald-400 tracking-tight mt-0.5">WhatsApp</span>
-      </a>
-
-      <!-- Nav 4: Call Us -->
-      <a href="tel:+919869719243" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-brand-gold transition-colors group">
-        <div class="w-7 h-7 flex items-center justify-center rounded-xl group-hover:bg-brand-gold/10 transition-all">
-          <i class="fa-solid fa-phone text-base"></i>
-        </div>
-        <span class="text-[10px] font-medium tracking-tight mt-0.5 group-hover:text-brand-gold">Call</span>
-      </a>
-
-      <!-- Nav 5: Catalog PDF -->
-      <button onclick="openCatalogModal()" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-brand-gold transition-colors group">
-        <div class="w-7 h-7 flex items-center justify-center rounded-xl group-hover:bg-brand-gold/10 transition-all">
-          <i class="fa-solid fa-file-pdf text-base"></i>
-        </div>
-        <span class="text-[10px] font-medium tracking-tight mt-0.5 group-hover:text-brand-gold">Catalog</span>
-      </button>
-
-    </div>
-  </nav>
-
-  <!-- HEADER / TOP NAVIGATION -->
-  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-[#060a10]/90 backdrop-blur-xl border-b border-white/10" id="navbar">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        
-        <!-- Mobile Left Menu Hamburger Icon -->
-        <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-brand-gold hover:bg-white/5 transition-colors focus:outline-none">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-catalog>
+          <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Catalog
         </button>
-
-        <!-- Desktop Navigation Links (Visible on web screens) -->
-        <nav class="hidden md:flex items-center gap-8 text-xs font-semibold tracking-widest uppercase text-slate-300">
-          <a href="#hero" class="hover:text-brand-gold transition-colors">Home</a>
-          <a href="#expertise" class="hover:text-brand-gold transition-colors">Expertise</a>
-          <a href="#designs" class="hover:text-brand-gold transition-colors">Designs</a>
-          <a href="#projects" class="hover:text-brand-gold transition-colors">Projects</a>
-          <a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a>
-        </nav>
-
-        <!-- Brand Center Logo -->
-        <a href="#hero" class="flex flex-col items-center text-center group">
-          <div class="flex items-center gap-2 mb-0.5">
-            <svg class="w-7 h-7 text-brand-gold transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h2m-2 4h2m4-4h2m-2 4h2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <span class="font-serif text-lg sm:text-xl lg:text-2xl font-bold tracking-[0.15em] text-slate-100 group-hover:text-brand-gold transition-colors leading-tight">
-            KAMLESH DHARIYA
-          </span>
-          <span class="text-[8px] sm:text-[9.5px] uppercase tracking-[0.25em] text-slate-400 font-semibold -mt-0.5">
-            RCC • GRC • FIBER WORKS
-          </span>
+        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919869719243?text=Hello%20Kamlesh%20Dhariya%20Team%2C%20I%20am%20interested%20in%20your%20GRC%2FRCC%20architectural%20designs." target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp
         </a>
-
-        <!-- Desktop Right Header Action Buttons -->
-        <div class="hidden md:flex items-center gap-3">
-          <button onclick="openCatalogModal()" class="btn-catalog py-2 px-4 rounded-xl text-xs flex items-center gap-2">
-            <i class="fa-solid fa-file-pdf text-brand-gold"></i> Catalog
-          </button>
-
-          <a href="https://wa.me/919869719243?text=Hello%20Kamlesh%20Dhariya%20Team,%20I%20am%20interested%20in%20your%20GRC/RCC%20architectural%20designs." target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/5 border border-brand-gold/30 hover:border-brand-gold flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-black transition-all shadow-lg hover:scale-105" title="Chat on WhatsApp">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
-          </a>
-        </div>
-
-        <!-- Mobile Right WhatsApp Circular Badge -->
-        <a href="https://wa.me/919869719243?text=Hello%20Kamlesh%20Dhariya%20Team,%20I%20am%20interested%20in%20your%20GRC/RCC%20architectural%20designs." target="_blank" rel="noopener" class="md:hidden w-10 h-10 rounded-full bg-white/5 border border-brand-gold/30 hover:border-brand-gold flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-black transition-all shadow-lg" title="Chat on WhatsApp">
-          <i class="fa-brands fa-whatsapp text-xl"></i>
-        </a>
-
       </div>
-    </div>
 
-    <!-- Mobile Navigation Drawer Overlay -->
-    <div id="navMenu" class="hidden fixed inset-0 top-20 bg-brand-dark/95 backdrop-blur-2xl z-40 border-t border-white/10 transition-all duration-300">
-      <div class="max-w-md mx-auto p-6 flex flex-col gap-6 text-center">
-        <a href="#hero" class="nav-link text-lg font-medium text-slate-200 hover:text-brand-gold transition-colors py-2 border-b border-white/5">Home</a>
-        <a href="#expertise" class="nav-link text-lg font-medium text-slate-200 hover:text-brand-gold transition-colors py-2 border-b border-white/5">Our Expertise</a>
-        <a href="#designs" class="nav-link text-lg font-medium text-slate-200 hover:text-brand-gold transition-colors py-2 border-b border-white/5">Explore Designs</a>
-        <a href="#projects" class="nav-link text-lg font-medium text-slate-200 hover:text-brand-gold transition-colors py-2 border-b border-white/5">Recent Projects</a>
-        <a href="#contact" class="nav-link text-lg font-medium text-slate-200 hover:text-brand-gold transition-colors py-2">Contact & Inquiry</a>
-
-        <div class="pt-4 flex flex-col gap-3">
-          <button onclick="openCatalogModal()" class="btn-catalog py-3 px-6 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
-            <i class="fa-solid fa-download"></i> Download Full Catalog
-          </button>
-          <a href="https://wa.me/919869719243" target="_blank" class="btn-whatsapp py-3 px-6 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
-            <i class="fa-brands fa-whatsapp text-lg"></i> Direct WhatsApp Inquiry
-          </a>
-        </div>
-      </div>
+      <button type="button" class="menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section id="hero" class="relative pt-28 sm:pt-36 pb-16 min-h-screen flex items-center justify-center overflow-hidden">
-    
-    <!-- Hero Background Image with Gradient Overlay -->
-    <div class="absolute inset-0 z-0">
-      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1800&auto=format&fit=crop" alt="Luxury Architectural Villa with GRC Facade and Ambient Lighting" class="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.15]">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#060a10]/95 via-[#060a10]/70 to-[#060a10]"></div>
-      <div class="absolute inset-0 bg-radial from-transparent via-[#060a10]/50 to-[#060a10]"></div>
+  <!-- MOBILE MENU (outside the header so it is not clipped by the header's blur) -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Mobile">
+      <a class="mobile-link" href="#hero">Home</a>
+      <a class="mobile-link" href="#designs">Our Work</a>
+      <a class="mobile-link" href="#projects">Recent Projects</a>
+      <a class="mobile-link" href="#expertise">Services</a>
+      <a class="mobile-link" href="#contact">Contact &amp; Inquiry</a>
+    </nav>
+    <div class="mobile-actions">
+      <button type="button" class="btn btn-ghost" data-catalog>
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download Full Catalog
+      </button>
+      <a class="btn btn-whatsapp" href="https://wa.me/919869719243" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Direct WhatsApp Inquiry
+      </a>
     </div>
+  </div>
 
-    <!-- Hero Content Box -->
-    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-6 flex flex-col items-start lg:items-start text-left">
-      
-      <div class="max-w-3xl">
-        <!-- Eyebrow Tagline -->
-        <p class="text-[10px] sm:text-xs lg:text-sm font-bold tracking-[0.25em] text-brand-gold uppercase mb-3 flex items-center gap-3">
-          <span>16+ YEARS OF ARCHITECTURAL EXCELLENCE</span>
-          <span class="w-12 h-[1px] bg-brand-gold/60 inline-block"></span>
-        </p>
+  <main>
 
-        <!-- Main Headline -->
-        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal leading-[1.1] text-slate-100 tracking-tight mb-5">
-          Architectural <br>
-          <span class="gold-text-gradient font-bold">RCC, GRC &</span> <br>
-          Fiber Works
-        </h1>
+    <!-- 1. HERO: short intro + work photos straight away -->
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
 
-        <!-- Subheadline -->
-        <p class="text-xs sm:text-base lg:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mb-8 opacity-90">
-          Over 1000+ custom designs engineered with structural precision, weather-resistant durability, and timeless architectural grandeur for luxury residences and heritage landmarks.
-        </p>
-      </div>
-
-      <!-- STATS METRICS ROW -->
-      <div class="w-full max-w-3xl grid grid-cols-3 gap-3 sm:gap-8 py-5 mb-10 border-y border-white/10 bg-black/40 backdrop-blur-md rounded-2xl px-4 sm:px-8">
-        
-        <!-- Stat 1: Projects -->
-        <div class="flex items-center gap-3 sm:gap-4 border-r border-white/10 pr-3 sm:pr-6">
-          <div class="text-brand-gold text-xl sm:text-3xl flex-shrink-0">
-            <svg class="w-6 h-6 sm:w-9 sm:h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5m0 0h4m-4 0V11m0 0h4M9 7h1m-1 4h1m4-4h1m-1 4h1" />
-            </svg>
+        <div class="hero-copy">
+          <p class="eyebrow">16+ years of architectural excellence</p>
+          <h1>
+            <span>Architectural</span>
+            <em>RCC, GRC &amp;</em>
+            <span>Fiber Works</span>
+          </h1>
+          <p class="lead">1000+ custom designs engineered with structural precision and weather-resistant durability – for luxury residences, temples and heritage landmarks.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#designs">
+              <svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Explore Designs
+            </a>
+            <a class="btn btn-whatsapp" href="https://wa.me/919869719243?text=Hello%2C%20I%20am%20interested%20in%20your%20GRC%2FRCC%20architectural%20works." target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp Us
+            </a>
+            <button type="button" class="btn btn-ghost" data-catalog>
+              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Download Catalog
+            </button>
           </div>
+        </div>
+
+        <div class="mosaic">
+          <button type="button" class="mosaic-item" data-open="p1" aria-label="View photos: Private Luxury Estate, Mumbai">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Luxury villa with GRC facade work" width="1200" height="1500" fetchpriority="high" decoding="async">
+            <span class="mosaic-label"><span>Private Luxury Estate</span><span>Mumbai</span></span>
+          </button>
+          <button type="button" class="mosaic-item" data-open="p2" aria-label="View photos: Heritage Temple Complex, Ahmedabad">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Pre-cast RCC temple dome construction" width="800" height="600" decoding="async">
+            <span class="mosaic-label"><span>Heritage Temple</span><span>Ahmedabad</span></span>
+          </button>
+          <button type="button" class="mosaic-item" data-open="p3" aria-label="View photos: Commercial Business Park, Pune">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="GRC wall cladding on a commercial facade" width="800" height="600" decoding="async">
+            <span class="mosaic-label"><span>Business Park</span><span>Pune</span></span>
+          </button>
+        </div>
+
+        <dl class="stats">
+          <div><dt>Projects</dt><dd>450+</dd></div>
+          <div><dt>Designs</dt><dd>1000+</dd></div>
+          <div><dt>Years Exp.</dt><dd>16+</dd></div>
+        </dl>
+
+      </div>
+    </section>
+
+    <!-- 2. OUR WORK: design gallery -->
+    <section id="designs" class="section">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <div class="text-lg sm:text-3xl font-bold text-slate-100 font-serif leading-none">450+</div>
-            <div class="text-[10px] sm:text-xs text-slate-400 font-medium mt-1 uppercase tracking-wider">Projects</div>
+            <p class="eyebrow">Our masterpieces</p>
+            <h2 class="h2">Explore Architectural Works</h2>
+            <p class="section-sub">Tap any design to open its full photo set.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter designs">
+            <button type="button" class="chip" data-filter-btn="all" aria-pressed="true">All Works</button>
+            <button type="button" class="chip" data-filter-btn="grc" aria-pressed="false">GRC Jalis</button>
+            <button type="button" class="chip" data-filter-btn="pillars" aria-pressed="false">Columns &amp; Pillars</button>
+            <button type="button" class="chip" data-filter-btn="facade" aria-pressed="false">Exterior Facades</button>
+            <button type="button" class="chip" data-filter-btn="moulding" aria-pressed="false">Cornice &amp; Mouldings</button>
           </div>
         </div>
 
-        <!-- Stat 2: Designs -->
-        <div class="flex items-center gap-3 sm:gap-4 border-r border-white/10 pr-3 sm:pr-6 pl-1 sm:pl-2">
-          <div class="text-brand-gold text-xl sm:text-3xl flex-shrink-0">
-            <svg class="w-6 h-6 sm:w-9 sm:h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-lg sm:text-3xl font-bold text-slate-100 font-serif leading-none">1000+</div>
-            <div class="text-[10px] sm:text-xs text-slate-400 font-medium mt-1 uppercase tracking-wider">Designs</div>
-          </div>
-        </div>
+        <!--
+          To add or change a design: copy one <article>.
+          data-images = the photos shown in the viewer (comma separated, first photo = cover).
+          data-category = grc | pillars | facade | moulding
+        -->
+        <div class="work-grid" id="workGrid" data-filter="all">
 
-        <!-- Stat 3: Years Exp. -->
-        <div class="flex items-center gap-3 sm:gap-4 pl-1 sm:pl-2">
-          <div class="text-brand-gold text-xl sm:text-3xl flex-shrink-0">
-            <svg class="w-6 h-6 sm:w-9 sm:h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-            </svg>
-          </div>
-          <div>
-            <div class="text-lg sm:text-3xl font-bold text-slate-100 font-serif leading-none">16+</div>
-            <div class="text-[10px] sm:text-xs text-slate-400 font-medium mt-1 uppercase tracking-wider">Years Exp.</div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- HERO ACTION BUTTONS ROW -->
-      <div class="w-full max-w-2xl flex flex-wrap sm:flex-nowrap gap-3">
-        
-        <!-- Button 1: Explore Designs -->
-        <a href="#designs" class="btn-gold py-3.5 px-6 rounded-xl text-xs sm:text-sm font-bold flex-1 flex items-center justify-center gap-2 text-center">
-          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-          </svg>
-          <span>Explore Designs</span>
-        </a>
-
-        <!-- Button 2: Drive Catalog -->
-        <button onclick="openCatalogModal()" class="btn-catalog py-3.5 px-6 rounded-xl text-xs sm:text-sm font-semibold flex-1 flex items-center justify-center gap-2 text-center">
-          <svg class="w-4 h-4 text-slate-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>Download Catalog</span>
-        </button>
-
-        <!-- Button 3: WhatsApp Us -->
-        <a href="https://wa.me/919869719243?text=Hello%2C%20I%20am%20interested%20in%20your%20GRC/RCC%20architectural%20works." target="_blank" rel="noopener" class="btn-whatsapp py-3.5 px-6 rounded-xl text-xs sm:text-sm font-semibold flex-1 flex items-center justify-center gap-2 text-center">
-          <i class="fa-brands fa-whatsapp text-base flex-shrink-0"></i>
-          <span>WhatsApp Us</span>
-        </a>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPERTISE / FEATURES SECTION -->
-  <section id="expertise" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/5">
-    
-    <div class="mb-12">
-      <p class="text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-2 flex items-center gap-2">
-        <span>OUR EXPERTISE</span>
-        <span class="w-10 h-[1px] bg-brand-gold/60 inline-block"></span>
-      </p>
-      <h2 class="font-serif text-3xl sm:text-5xl text-slate-100 font-normal">
-        Crafting Excellence in Every Detail
-      </h2>
-    </div>
-
-    <!-- 4 Cards Grid with Responsive Desktop Spacing -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-      
-      <!-- Card 1: Premium Quality -->
-      <div class="glass-card bg-[#0b1320]/80 border border-white/10 hover:border-brand-gold/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1">
-        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-4 group-hover:scale-110 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-bold text-base sm:text-lg text-slate-100 group-hover:text-brand-gold transition-colors leading-snug">
-            Premium Quality
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-            Top-grade weather-resistant GRC, RCC & FRP materials built to withstand all climate conditions.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 2: On-Time Delivery -->
-      <div class="glass-card bg-[#0b1320]/80 border border-white/10 hover:border-brand-gold/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1">
-        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-4 group-hover:scale-110 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-bold text-base sm:text-lg text-slate-100 group-hover:text-brand-gold transition-colors leading-snug">
-            On-Time Delivery
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-            Strict timeline adherence for smooth manufacturing and seamless site assembly.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 3: Expert Artisans -->
-      <div class="glass-card bg-[#0b1320]/80 border border-white/10 hover:border-brand-gold/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1">
-        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-4 group-hover:scale-110 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-bold text-base sm:text-lg text-slate-100 group-hover:text-brand-gold transition-colors leading-snug">
-            Master Artisans
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-            Decades of specialized carving, mould design, and complex 3D casting experience.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 4: Custom Solutions -->
-      <div class="glass-card bg-[#0b1320]/80 border border-white/10 hover:border-brand-gold/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1">
-        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 border border-brand-gold/30 flex items-center justify-center text-brand-gold mb-4 group-hover:scale-110 transition-transform">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-          </svg>
-        </div>
-        <div>
-          <h3 class="font-bold text-base sm:text-lg text-slate-100 group-hover:text-brand-gold transition-colors leading-snug">
-            Custom Solutions
-          </h3>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
-            Bespoke CAD designs tailored specifically to turn architect blueprints into reality.
-          </p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EXPLORE DESIGNS CATALOG GALLERY -->
-  <section id="designs" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/5">
-    
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-      <div>
-        <p class="text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-2">OUR MASTERPIECES</p>
-        <h2 class="font-serif text-3xl sm:text-5xl text-slate-100 font-normal">Explore Architectural Works</h2>
-      </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="filterContainer">
-        <button onclick="filterGallery('all')" class="filter-tab active py-2.5 px-5 rounded-xl text-xs font-semibold bg-brand-gold text-black transition-all whitespace-nowrap shadow-md">All Works</button>
-        <button onclick="filterGallery('grc')" class="filter-tab py-2.5 px-5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-all whitespace-nowrap">GRC Jalis</button>
-        <button onclick="filterGallery('pillars')" class="filter-tab py-2.5 px-5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-all whitespace-nowrap">Columns & Pillars</button>
-        <button onclick="filterGallery('facade')" class="filter-tab py-2.5 px-5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-all whitespace-nowrap">Exterior Facades</button>
-        <button onclick="filterGallery('moulding')" class="filter-tab py-2.5 px-5 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/10 transition-all whitespace-nowrap">Cornice & Mouldings</button>
-      </div>
-    </div>
-
-    <!-- Design Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="galleryGrid">
-      
-      <!-- Design 1 -->
-      <div class="gallery-item grc glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(0)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Geometric Lattice GRC Screen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            GRC JALI
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Geometric Lattice GRC Screen</h3>
-            <p class="text-xs text-slate-400 mt-1">High strength weather-proof design</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Design 2 -->
-      <div class="gallery-item pillars glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(1)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" alt="Classical Roman Column" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            Pillars
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Corinthian Roman Pillar</h3>
-            <p class="text-xs text-slate-400 mt-1">Bespoke RCC capital carving</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Design 3 -->
-      <div class="gallery-item facade glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(2)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=800&auto=format&fit=crop" alt="Luxury Villa Exterior Facade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            Facade
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Royal Exterior Wall Panels</h3>
-            <p class="text-xs text-slate-400 mt-1">Custom FRP Fiber Architecture</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Design 4 -->
-      <div class="gallery-item moulding glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(3)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=800&auto=format&fit=crop" alt="Architectural Cornice Trim" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            Moulding
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Ornamental Roof Cornice</h3>
-            <p class="text-xs text-slate-400 mt-1">High tensile GRC trim</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Design 5 -->
-      <div class="gallery-item grc glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(4)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop" alt="Botanical Floral Jali Pattern" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            GRC Jali
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Heritage Floral Jali Motif</h3>
-            <p class="text-xs text-slate-400 mt-1">Intricate ventilation screen</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-      <!-- Design 6 -->
-      <div class="gallery-item facade glass-card rounded-2xl overflow-hidden group cursor-pointer border border-white/10 hover:border-brand-gold/50 transition-all duration-300" onclick="openPhotoGallery(5)">
-        <div class="relative aspect-[4/5] overflow-hidden bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=800&auto=format&fit=crop" alt="Pre-cast RCC Dome Structure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-          <span class="absolute top-4 left-4 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold tracking-wider px-3.5 py-1 rounded-full uppercase">
-            RCC Dome
-          </span>
-        </div>
-        <div class="p-6 flex items-center justify-between">
-          <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100">Temple Pre-cast RCC Dome</h3>
-            <p class="text-xs text-slate-400 mt-1">Heavy structural engineering</p>
-          </div>
-          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold group-hover:bg-brand-gold group-hover:text-black transition-all flex-shrink-0 ml-3">
-            <i class="fa-solid fa-arrow-right text-sm"></i>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- RECENT PROJECTS MARQUEE SECTION -->
-  <section id="projects" class="py-20 border-t border-white/5 overflow-hidden relative">
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 text-center mb-10">
-      <p class="text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-2">PROVEN TRACK RECORD</p>
-      <h2 class="font-serif text-3xl sm:text-5xl text-slate-100 font-normal">Featured On-Site Executions</h2>
-      <p class="text-slate-400 text-xs sm:text-base mt-2">Custom manufactured and expertly installed across India</p>
-
-      <!-- Marquee Controls -->
-      <div class="mt-6 flex items-center justify-center gap-4">
-        <button id="marqueePauseBtn" onclick="toggleMarqueePlay()" class="px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-slate-300 hover:text-white hover:border-brand-gold/50 transition-all flex items-center gap-2">
-          <i class="fa-solid fa-pause text-brand-gold" id="pauseIcon"></i>
-          <span id="pauseBtnText">Pause Motion</span>
-        </button>
-        <span class="text-slate-600">|</span>
-        <span class="text-xs text-slate-400"><i class="fa-solid fa-hand-pointer text-brand-gold/80 mr-1.5"></i>Click card to view details</span>
-      </div>
-    </div>
-
-    <!-- Continuous Left-to-Right Moving Track Container -->
-    <div class="relative w-full overflow-hidden marquee-container py-4">
-      
-      <!-- Gradient Edge Fades -->
-      <div class="absolute left-0 top-0 bottom-0 w-20 sm:w-40 bg-gradient-to-r from-[#060a10] to-transparent z-10 pointer-events-none"></div>
-      <div class="absolute right-0 top-0 bottom-0 w-20 sm:w-40 bg-gradient-to-l from-[#060a10] to-transparent z-10 pointer-events-none"></div>
-
-      <!-- Left-To-Right Animated Track -->
-      <div class="animate-marquee-right flex gap-6 sm:gap-8" id="projectsTrack">
-        
-        <!-- ITEM 1 -->
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(0)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" alt="Private Estate Facade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              MUMBAI
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Private Luxury Estate</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Mumbai, Maharashtra</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Full exterior elevation with customized GRC Jalis and Roman Entrance Columns.</p>
-        </div>
-
-        <!-- ITEM 2 -->
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(5)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=600&auto=format&fit=crop" alt="Grand Temple Dome Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              AHMEDABAD
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Heritage Temple Complex</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Ahmedabad, Gujarat</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Structural RCC Dome casting and weather-proof fiber embellishments.</p>
-        </div>
-
-        <!-- ITEM 3 -->
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(2)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=600&auto=format&fit=crop" alt="Commercial Complex Facade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              PUNE
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Commercial Business Park</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Pune, Maharashtra</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Large-scale GRC wall cladding panels with lightweight fiber backing.</p>
-        </div>
-
-        <!-- ITEM 4 -->
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(1)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600&auto=format&fit=crop" alt="Royal Palace Elevation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              JAIPUR
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Royal Palace Resort</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Jaipur, Rajasthan</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Classical ornate cornices, arches, and custom FRP decorative railings.</p>
-        </div>
-
-        <!-- DUPLICATED SET FOR SMOOTH INFINITE LOOP -->
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(0)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600&auto=format&fit=crop" alt="Private Estate Facade" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              MUMBAI
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Private Luxury Estate</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Mumbai, Maharashtra</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Full exterior elevation with customized GRC Jalis and Roman Entrance Columns.</p>
-        </div>
-
-        <div class="w-[300px] sm:w-[380px] flex-shrink-0 glass-card p-5 rounded-2xl border border-white/10 hover:border-brand-gold/60 transition-all group cursor-pointer" onclick="openPhotoGallery(5)">
-          <div class="relative h-56 overflow-hidden rounded-xl mb-4">
-            <img src="https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=600&auto=format&fit=crop" alt="Grand Temple Dome Construction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            <span class="absolute top-3 left-3 bg-black/70 backdrop-blur-md border border-brand-gold/40 text-brand-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase">
-              AHMEDABAD
-            </span>
-          </div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-100 group-hover:text-brand-gold transition-colors">Heritage Temple Complex</h3>
-          <p class="text-xs text-brand-gold mt-1 font-semibold">Location: Ahmedabad, Gujarat</p>
-          <p class="text-xs text-slate-400 mt-2 leading-relaxed">Structural RCC Dome casting and weather-proof fiber embellishments.</p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- CONTACT & INQUIRY SECTION -->
-  <section id="contact" class="py-20 px-4 sm:px-8 max-w-7xl mx-auto border-t border-white/5">
-    <div class="glass-card rounded-3xl p-6 sm:p-12 lg:p-16 border border-brand-gold/30 bg-gradient-to-b from-[#0f172a]/90 to-[#060a10]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <div class="lg:col-span-5">
-          <p class="text-brand-gold text-xs font-bold tracking-[0.25em] uppercase mb-2">GET A CUSTOM QUOTE</p>
-          <h2 class="font-serif text-3xl sm:text-5xl text-slate-100 font-normal leading-tight mb-4">
-            Transform Your Architectural Vision Into Reality
-          </h2>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-8">
-            Share your CAD drawings, site dimensions, or design requirements with our engineering team for prompt estimation and technical advice.
-          </p>
-
-          <div class="space-y-5 text-xs sm:text-sm text-slate-300">
-            <div class="flex items-center gap-4">
-              <div class="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-phone text-base"></i>
-              </div>
+          <article class="work-card" id="d1" data-category="grc"
+            data-title="Geometric Lattice GRC Screen"
+            data-subtitle="High Strength Weather-Proof GRC Lattice Screens"
+            data-images="
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Geometric Lattice GRC Screen">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1400&amp;auto=format&amp;fit=crop" alt="Geometric lattice GRC screen" width="1400" height="1400" loading="lazy" decoding="async">
+              <span class="tag">GRC Jali</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
               <div>
-                <div class="text-[10px] text-slate-400 uppercase tracking-wider">Phone / Mobile</div>
-                <div class="font-medium text-slate-200">+91 98765 43210 / +91 91234 56789</div>
+                <h3>Geometric Lattice GRC Screen</h3>
+                <p>High strength weather-proof design</p>
               </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <div class="flex items-center gap-4">
-              <div class="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-envelope text-base"></i>
-              </div>
+          <article class="work-card" id="d2" data-category="pillars"
+            data-title="Corinthian Roman Pillar"
+            data-subtitle="Bespoke RCC &amp; GRC Capital Columns"
+            data-images="
+              https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Corinthian Roman Pillar">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Corinthian Roman pillar with carved capital" width="900" height="1125" loading="lazy" decoding="async">
+              <span class="tag">Pillars</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
               <div>
-                <div class="text-[10px] text-slate-400 uppercase tracking-wider">Email Inquiry</div>
-                <div class="font-medium text-slate-200">contact@kamleshdhariya.com</div>
+                <h3>Corinthian Roman Pillar</h3>
+                <p>Bespoke RCC capital carving</p>
               </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <div class="flex items-center gap-4">
-              <div class="w-11 h-11 rounded-xl bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-location-dot text-base"></i>
-              </div>
+          <article class="work-card" id="d3" data-category="facade"
+            data-title="Royal Exterior Wall Panels"
+            data-subtitle="Lightweight FRP &amp; GRC Architectural Facades"
+            data-images="
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Royal Exterior Wall Panels">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Luxury villa exterior facade panels" width="900" height="1125" loading="lazy" decoding="async">
+              <span class="tag">Facade</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
               <div>
-                <div class="text-[10px] text-slate-400 uppercase tracking-wider">Factory / Head Office</div>
-                <div class="font-medium text-slate-200">Architectural Industrial Estate, Sector 4, India</div>
+                <h3>Royal Exterior Wall Panels</h3>
+                <p>Custom FRP fiber architecture</p>
               </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card" id="d4" data-category="moulding"
+            data-title="Ornamental Roof Cornice"
+            data-subtitle="High Tensile Decorative Mouldings &amp; Trims"
+            data-images="
+              https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Ornamental Roof Cornice">
+              <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Architectural roof cornice trim" width="900" height="1125" loading="lazy" decoding="async">
+              <span class="tag">Moulding</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
+              <div>
+                <h3>Ornamental Roof Cornice</h3>
+                <p>High tensile GRC trim</p>
+              </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card" id="d5" data-category="grc"
+            data-title="Heritage Floral Jali Motif"
+            data-subtitle="Intricate Carved Ventilation Panels"
+            data-images="
+              https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Heritage Floral Jali Motif">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Botanical floral jali pattern" width="900" height="1125" loading="lazy" decoding="async">
+              <span class="tag">GRC Jali</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
+              <div>
+                <h3>Heritage Floral Jali Motif</h3>
+                <p>Intricate ventilation screen</p>
+              </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="work-card" id="d6" data-category="facade"
+            data-title="Temple Pre-cast RCC Dome"
+            data-subtitle="Structural Temple Domes &amp; Heavy Castings"
+            data-images="
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="work-media" data-open aria-label="View photos: Temple Pre-cast RCC Dome">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Pre-cast RCC temple dome structure" width="900" height="1125" loading="lazy" decoding="async">
+              <span class="tag">RCC Dome</span>
+              <span class="count" data-count></span>
+            </button>
+            <div class="work-info">
+              <div>
+                <h3>Temple Pre-cast RCC Dome</h3>
+                <p>Heavy structural engineering</p>
+              </div>
+              <span class="work-go" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROJECTS: completed on-site work -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Proven track record</p>
+            <h2 class="h2">Featured On-Site Executions</h2>
+            <p class="section-sub">Custom manufactured and expertly installed across India.</p>
+          </div>
+        </div>
+
+        <div class="project-list">
+
+          <article class="project" id="p1"
+            data-title="Private Luxury Estate"
+            data-subtitle="Mumbai, Maharashtra"
+            data-images="
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="project-media" data-open aria-label="View photos: Private Luxury Estate, Mumbai">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Private luxury estate facade, Mumbai" width="1000" height="690" loading="lazy" decoding="async">
+              <span class="count" data-count></span>
+            </button>
+            <div class="project-body">
+              <p class="project-loc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Mumbai, Maharashtra</p>
+              <h3>Private Luxury Estate</h3>
+              <p>Full exterior elevation with customized GRC Jalis and Roman Entrance Columns.</p>
+              <button type="button" class="link-btn" data-open>View project photos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project" id="p2"
+            data-title="Heritage Temple Complex"
+            data-subtitle="Ahmedabad, Gujarat"
+            data-images="
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="project-media" data-open aria-label="View photos: Heritage Temple Complex, Ahmedabad">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Grand temple dome construction, Ahmedabad" width="1000" height="690" loading="lazy" decoding="async">
+              <span class="count" data-count></span>
+            </button>
+            <div class="project-body">
+              <p class="project-loc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Ahmedabad, Gujarat</p>
+              <h3>Heritage Temple Complex</h3>
+              <p>Structural RCC Dome casting and weather-proof fiber embellishments.</p>
+              <button type="button" class="link-btn" data-open>View project photos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project" id="p3"
+            data-title="Commercial Business Park"
+            data-subtitle="Pune, Maharashtra"
+            data-images="
+              https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="project-media" data-open aria-label="View photos: Commercial Business Park, Pune">
+              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Commercial complex facade with GRC cladding, Pune" width="1000" height="690" loading="lazy" decoding="async">
+              <span class="count" data-count></span>
+            </button>
+            <div class="project-body">
+              <p class="project-loc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Pune, Maharashtra</p>
+              <h3>Commercial Business Park</h3>
+              <p>Large-scale GRC wall cladding panels with lightweight fiber backing.</p>
+              <button type="button" class="link-btn" data-open>View project photos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+          <article class="project" id="p4"
+            data-title="Royal Palace Resort"
+            data-subtitle="Jaipur, Rajasthan"
+            data-images="
+              https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&amp;w=1600&amp;auto=format&amp;fit=crop,
+              https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&amp;w=1600&amp;auto=format&amp;fit=crop">
+            <button type="button" class="project-media" data-open aria-label="View photos: Royal Palace Resort, Jaipur">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Royal palace resort elevation, Jaipur" width="1000" height="690" loading="lazy" decoding="async">
+              <span class="count" data-count></span>
+            </button>
+            <div class="project-body">
+              <p class="project-loc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Jaipur, Rajasthan</p>
+              <h3>Royal Palace Resort</h3>
+              <p>Classical ornate cornices, arches, and custom FRP decorative railings.</p>
+              <button type="button" class="link-btn" data-open>View project photos <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICES + WHY US (compact) -->
+    <section id="expertise" class="section">
+      <div class="container services-grid">
+
+        <div>
+          <p class="eyebrow">What we make</p>
+          <h2 class="h2">Crafting Excellence in Every Detail</h2>
+          <ul class="service-list">
+            <li><a class="service-link" href="#designs" data-filter-link="grc"><span>GRC Jalis &amp; Screens<small>Decorative lattice and ventilation panels</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="service-link" href="#designs" data-filter-link="pillars"><span>Columns &amp; Pillars<small>Roman and classical RCC columns</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="service-link" href="#designs" data-filter-link="facade"><span>Exterior Facades<small>GRC and FRP elevation cladding</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="service-link" href="#designs" data-filter-link="moulding"><span>Cornice &amp; Mouldings<small>Ornamental trims, arches and railings</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+            <li><a class="service-link" href="#designs" data-filter-link="all"><span>Temple Domes &amp; Bespoke Work<small>Pre-cast RCC domes and custom fiber works</small></span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="features-title">Why architects choose us</h3>
+          <div class="features">
+            <div class="feature">
+              <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <h4>Premium Quality</h4>
+              <p>Top-grade weather-resistant GRC, RCC &amp; FRP materials built for every climate.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <h4>On-Time Delivery</h4>
+              <p>Strict timelines for smooth manufacturing and seamless site assembly.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>
+              <h4>Master Artisans</h4>
+              <p>Decades of carving, mould design and complex 3D casting experience.</p>
+            </div>
+            <div class="feature">
+              <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+              <h4>Custom Solutions</h4>
+              <p>Bespoke CAD designs that turn architect blueprints into reality.</p>
             </div>
           </div>
         </div>
 
-        <!-- Quick Inquiry Form -->
-        <div class="lg:col-span-7">
-          <form onsubmit="handleFormSubmit(event)" class="space-y-5 bg-black/50 p-6 sm:p-8 rounded-2xl border border-white/10">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name *</label>
-                <input type="text" required placeholder="e.g. Ar. Rajesh Sharma" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-brand-gold transition-colors">
-              </div>
+      </div>
+    </section>
 
-              <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Mobile / WhatsApp *</label>
-                <input type="tel" required placeholder="+91 98765 43210" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-brand-gold transition-colors">
+    <!-- 5. CONTACT -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+
+          <div>
+            <p class="eyebrow">Get a custom quote</p>
+            <h2 class="h2">Transform Your Architectural Vision Into Reality</h2>
+            <p class="section-sub">Share your CAD drawings, site dimensions or design requirements for prompt estimation and technical advice.</p>
+
+            <ul class="contact-list">
+              <li class="contact-item">
+                <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+                <span><small>Phone / WhatsApp</small><a href="tel:+919869719243">+91 98697 19243</a></span>
+              </li>
+              <li class="contact-item">
+                <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                <span><small>Email inquiry</small><a href="mailto:contact@kamleshdhariya.com">contact@kamleshdhariya.com</a></span>
+              </li>
+              <li class="contact-item">
+                <span class="feature-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                <span><small>Factory / Head office</small>Architectural Industrial Estate, Sector 4, India</span>
+              </li>
+            </ul>
+
+            <button type="button" class="btn btn-ghost contact-catalog" data-catalog>
+              <svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Download Full Catalog
+            </button>
+          </div>
+
+          <form class="form" id="inquiryForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="fName">Your name *</label>
+                <input id="fName" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="e.g. Ar. Rajesh Sharma">
+              </div>
+              <div class="field">
+                <label for="fPhone">Mobile / WhatsApp *</label>
+                <input id="fPhone" name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Your 10-digit mobile number">
               </div>
             </div>
-
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Select Work Type</label>
-              <select class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-brand-gold transition-colors">
-                <option>GRC Jalis & Decorative Screens</option>
-                <option>Pillars & Classical Columns</option>
+            <div class="field">
+              <label for="fType">Work type</label>
+              <select id="fType" name="type">
+                <option>GRC Jalis &amp; Decorative Screens</option>
+                <option>Pillars &amp; Classical Columns</option>
                 <option>Exterior Elevation Facade</option>
-                <option>RCC Domes & Temple Sculptures</option>
+                <option>RCC Domes &amp; Temple Sculptures</option>
                 <option>Other Bespoke Fiber Works</option>
               </select>
             </div>
-
-            <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Details / Requirements</label>
-              <textarea rows="3" placeholder="Specify requirements, approx sq ft, site city..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-brand-gold transition-colors"></textarea>
+            <div class="field">
+              <label for="fDetails">Project details</label>
+              <textarea id="fDetails" name="details" rows="4" maxlength="1000" placeholder="Requirements, approx. sq ft, site city..."></textarea>
             </div>
-
-            <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-              <i class="fa-solid fa-paper-plane"></i> Submit Inquiry
+            <button type="submit" class="btn btn-gold btn-block">
+              <svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Send Inquiry on WhatsApp
             </button>
+            <p class="form-note">Your inquiry opens in WhatsApp so it reaches our team directly.</p>
           </form>
-        </div>
 
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (one footer for every screen size) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-name">KAMLESH DHARIYA</p>
+        <p class="brand-tag">RCC • GRC • FIBER WORKS</p>
+        <p class="footer-about">Custom GRC Jalis, Roman RCC columns, pre-cast domes and lightweight fiber facades.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h3 class="footer-h">Explore</h3>
+        <ul class="footer-links">
+          <li><a href="#designs">Our Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#expertise">Services</a></li>
+          <li><a href="#contact">Contact &amp; Quote</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3 class="footer-h">Get in touch</h3>
+        <ul class="footer-links">
+          <li><a href="tel:+919869719243">+91 98697 19243</a></li>
+          <li><a href="mailto:contact@kamleshdhariya.com">contact@kamleshdhariya.com</a></li>
+          <li>Sector 4, Industrial Estate, India</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 bg-[#04070c] relative">
-    
-    <!-- ================= DESKTOP / WEB FOOTER (Visible on md screens and larger) ================= -->
-    <div class="hidden md:block py-14 px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-        <!-- Brand Info -->
-        <div>
-          <a href="#hero" class="flex flex-col items-start mb-4 group">
-            <span class="font-serif text-xl font-bold tracking-[0.15em] text-slate-100 group-hover:text-brand-gold transition-colors">
-              KAMLESH DHARIYA
-            </span>
-            <span class="text-[9px] uppercase tracking-[0.25em] text-slate-400 font-semibold mt-0.5">
-              RCC • GRC • FIBER WORKS
-            </span>
-          </a>
-          <p class="text-xs text-slate-400 leading-relaxed mb-4">
-            Pioneering architectural excellence with custom GRC Jalis, Roman RCC columns, pre-cast domes, and lightweight fiber facades.
-          </p>
-          <div class="flex items-center gap-3">
-            <a href="https://wa.me/919869719243" target="_blank" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/40 transition-all text-sm" title="WhatsApp">
-              <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a href="tel:+919869719243" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-brand-gold hover:bg-brand-gold/20 hover:border-brand-gold/40 transition-all text-sm" title="Phone">
-              <i class="fa-solid fa-phone"></i>
-            </a>
-            <a href="mailto:contact@kamleshdhariya.com" class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 hover:bg-white/10 transition-all text-sm" title="Email">
-              <i class="fa-solid fa-envelope"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Quick Navigation -->
-        <div>
-          <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-4">Quick Navigation</h4>
-          <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="#hero" class="hover:text-brand-gold transition-colors">Home</a></li>
-            <li><a href="#expertise" class="hover:text-brand-gold transition-colors">Our Expertise</a></li>
-            <li><a href="#designs" class="hover:text-brand-gold transition-colors">Explore Designs</a></li>
-            <li><a href="#projects" class="hover:text-brand-gold transition-colors">Featured Projects</a></li>
-            <li><a href="#contact" class="hover:text-brand-gold transition-colors">Contact & Quote</a></li>
-          </ul>
-        </div>
-
-        <!-- Key Solutions -->
-        <div>
-          <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-4">Key Solutions</h4>
-          <ul class="space-y-2.5 text-xs text-slate-400">
-            <li><a href="#designs" onclick="filterGallery('grc')" class="hover:text-brand-gold transition-colors">GRC Jali & Screens</a></li>
-            <li><a href="#designs" onclick="filterGallery('pillars')" class="hover:text-brand-gold transition-colors">RCC Roman Pillars</a></li>
-            <li><a href="#designs" onclick="filterGallery('facade')" class="hover:text-brand-gold transition-colors">Exterior Facades</a></li>
-            <li><a href="#designs" onclick="filterGallery('moulding')" class="hover:text-brand-gold transition-colors">Cornice & Mouldings</a></li>
-            <li><a href="#designs" onclick="filterGallery('all')" class="hover:text-brand-gold transition-colors">Pre-cast Temple Domes</a></li>
-          </ul>
-        </div>
-
-        <!-- Direct Contact & Catalog Button -->
-        <div>
-          <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-4">Direct Contact</h4>
-          <div class="space-y-2 text-xs text-slate-300 mb-4">
-            <p class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-gold"></i> +91 98765 43210</p>
-            <p class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-gold"></i> contact@kamleshdhariya.com</p>
-            <p class="flex items-start gap-2 text-slate-400"><i class="fa-solid fa-location-dot text-brand-gold mt-0.5"></i> Sector 4, Industrial Estate, India</p>
-          </div>
-          <button onclick="openCatalogModal()" class="btn-catalog w-full py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2">
-            <i class="fa-solid fa-file-pdf text-brand-gold"></i> Download Full Catalog
-          </button>
-        </div>
-      </div>
-
-      <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-500">
-        <p>© 2026 Kamlesh Dhariya Architectural RCC, GRC & Fiber Works. All rights reserved.</p>
-        <p class="text-slate-600">Designed for Architectural Excellence</p>
-      </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> Kamlesh Dhariya Architectural RCC, GRC &amp; Fiber Works. All rights reserved.</p>
     </div>
-
-    <!-- ================= MOBILE APP FOOTER (Visible strictly on mobile screens < md) ================= -->
-    <div class="block md:hidden py-8 px-4 bg-gradient-to-b from-[#0b1320] to-[#04070c]">
-      <!-- App Card Container -->
-      <div class="glass-card rounded-2xl p-5 border border-white/10 mb-6">
-        
-        <!-- Header & Logo -->
-        <div class="text-center mb-5 border-b border-white/10 pb-4">
-          <h3 class="font-serif text-xl font-bold text-slate-100">KAMLESH DHARIYA</h3>
-          <p class="text-[9px] uppercase tracking-[0.2em] text-brand-gold font-semibold mt-0.5">RCC • GRC • FIBER WORKS</p>
-        </div>
-
-        <!-- Mobile App Quick Action Grid (2x2 Grid) -->
-        <div class="grid grid-cols-2 gap-3 mb-5">
-          <a href="tel:+919869719243" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 transition-all">
-            <div class="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0 text-sm">
-              <i class="fa-solid fa-phone"></i>
-            </div>
-            <div class="text-left">
-              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Call Now</span>
-              <span class="block text-xs font-bold text-slate-200">Tap to Call</span>
-            </div>
-          </a>
-
-          <a href="https://wa.me/919869719243" target="_blank" class="flex items-center gap-3 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 hover:border-emerald-500/60 transition-all">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 text-sm">
-              <i class="fa-brands fa-whatsapp"></i>
-            </div>
-            <div class="text-left">
-              <span class="block text-[10px] text-emerald-400 uppercase font-semibold">WhatsApp</span>
-              <span class="block text-xs font-bold text-slate-200">Chat Live</span>
-            </div>
-          </a>
-
-          <button onclick="openCatalogModal()" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 transition-all text-left">
-            <div class="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0 text-sm">
-              <i class="fa-solid fa-file-pdf"></i>
-            </div>
-            <div>
-              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Catalog</span>
-              <span class="block text-xs font-bold text-slate-200">Get PDF</span>
-            </div>
-          </button>
-
-          <a href="#contact" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-brand-gold/40 transition-all">
-            <div class="w-8 h-8 rounded-lg bg-brand-gold/10 border border-brand-gold/30 text-brand-gold flex items-center justify-center flex-shrink-0 text-sm">
-              <i class="fa-solid fa-paper-plane"></i>
-            </div>
-            <div class="text-left">
-              <span class="block text-[10px] text-slate-400 uppercase font-semibold">Inquiry</span>
-              <span class="block text-xs font-bold text-slate-200">Get Quote</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Quick Navigation Pills for Mobile -->
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-white/10 text-[11px] font-medium text-slate-300">
-          <a href="#hero" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-brand-gold">Home</a>
-          <a href="#expertise" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-brand-gold">Expertise</a>
-          <a href="#designs" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-brand-gold">Designs</a>
-          <a href="#projects" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-brand-gold">Projects</a>
-          <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:text-brand-gold">Contact</a>
-        </div>
-
-      </div>
-
-      <!-- Mobile Copyright Note -->
-      <div class="text-center text-[10px] text-slate-500 space-y-1 pb-4">
-        <p>© 2026 Kamlesh Dhariya Architectural RCC, GRC & Fiber Works</p>
-        <p class="text-slate-600">Mobile View App Interface</p>
-      </div>
-    </div>
-
   </footer>
 
-  <!-- PHOTO GALLERY LIGHTBOX MODAL -->
-  <div id="photoGalleryModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6 transition-all duration-300">
-    
-    <!-- Modal Header -->
-    <div class="flex items-center justify-between pb-4 border-b border-white/10 max-w-7xl w-full mx-auto">
-      <div>
-        <h3 id="galleryTitle" class="font-serif text-xl sm:text-3xl font-bold text-slate-100">Design Gallery</h3>
-        <p id="gallerySubtitle" class="text-xs sm:text-sm text-brand-gold mt-0.5">High-resolution architectural showcase</p>
-      </div>
-      <div class="flex items-center gap-3">
-        <!-- Photo Counter Badge -->
-        <span id="photoCounter" class="text-xs font-semibold bg-white/10 text-slate-300 px-3 py-1.5 rounded-full border border-white/10">1 / 5</span>
-        <button onclick="closePhotoGallery()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition-all">
-          <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-      </div>
-    </div>
+  <!-- MOBILE BOTTOM BAR -->
+  <nav class="bottom-bar" aria-label="Quick actions">
+    <a href="#hero"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+    <a href="#designs"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>Work</a>
+    <a class="bottom-wa" href="https://wa.me/919869719243?text=Hello%20Kamlesh%20Dhariya%20Team%2C%20I%20am%20interested%20in%20your%20GRC%2FRCC%20architectural%20designs." target="_blank" rel="noopener noreferrer">
+      <span class="bottom-wa-dot"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>WhatsApp
+    </a>
+    <a href="tel:+919869719243"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <button type="button" data-catalog><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg>Catalog</button>
+  </nav>
 
-    <!-- Active Image Viewer with Prev/Next Controls -->
-    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden max-w-6xl w-full mx-auto">
-      <!-- Previous Button -->
-      <button onclick="prevGalleryImage()" class="absolute left-2 sm:left-4 z-10 w-12 h-12 rounded-full bg-black/60 hover:bg-brand-gold hover:text-black border border-white/20 text-white flex items-center justify-center transition-all shadow-2xl backdrop-blur-md">
-        <i class="fa-solid fa-chevron-left text-lg"></i>
-      </button>
-
-      <!-- Active Photo Container -->
-      <div class="w-full h-full flex items-center justify-center p-2">
-        <img id="activeGalleryImg" src="" alt="Active Gallery Image" class="max-h-[68vh] max-w-full object-contain rounded-xl shadow-2xl transition-all duration-300 border border-white/10">
-      </div>
-
-      <!-- Next Button -->
-      <button onclick="nextGalleryImage()" class="absolute right-2 sm:right-4 z-10 w-12 h-12 rounded-full bg-black/60 hover:bg-brand-gold hover:text-black border border-white/20 text-white flex items-center justify-center transition-all shadow-2xl backdrop-blur-md">
-        <i class="fa-solid fa-chevron-right text-lg"></i>
-      </button>
-    </div>
-
-    <!-- Bottom Thumbnail Strip & Action CTA -->
-    <div class="max-w-7xl w-full mx-auto pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-      
-      <!-- Thumbnails Carousel Strip -->
-      <div class="flex items-center gap-2 overflow-x-auto max-w-full py-1 no-scrollbar" id="thumbnailStrip">
-        <!-- Dynamic Thumbnails injected via JS -->
-      </div>
-
-      <!-- WhatsApp Inquiry CTA Button -->
-      <a id="galleryWhatsappBtn" href="https://wa.me/919869719243" target="_blank" class="btn-whatsapp py-3 px-6 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 whitespace-nowrap flex-shrink-0">
-        <i class="fa-brands fa-whatsapp text-lg"></i> Direct Inquiry For This Design
-      </a>
-
-    </div>
-  </div>
-
-  <!-- LIGHTBOX / CATALOG MODAL -->
-  <div id="catalogModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4">
-    <div class="glass-card max-w-lg w-full rounded-2xl p-6 sm:p-8 border border-brand-gold/40 relative">
-      <button onclick="closeCatalogModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-2">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-
-      <div class="text-center">
-        <div class="w-16 h-16 rounded-full bg-brand-gold/20 border border-brand-gold flex items-center justify-center text-brand-gold mx-auto mb-4">
-          <i class="fa-solid fa-file-pdf text-3xl"></i>
+  <!-- PHOTO VIEWER -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb">
+      <div class="lb-head">
+        <div>
+          <h2 class="lb-title" id="lbTitle">Design Gallery</h2>
+          <p class="lb-sub" id="lbSub"></p>
         </div>
-        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mb-2">Master Design Catalog</h3>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-          Explore over 1000+ high-resolution designs including GRC Jalis, Roman Columns, Cornice Trims & Custom Wall Panels in PDF format.
-        </p>
+        <div class="lb-tools">
+          <span class="lb-count" id="lbCount" aria-live="polite">1 / 1</span>
+          <button type="button" class="icon-btn" data-close aria-label="Close photo viewer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
 
-        <a href="https://wa.me/919869719243?text=Please%20send%20me%20the%20Master%20Product%20Catalog%20PDF." target="_blank" onclick="closeCatalogModal()" class="btn-gold w-full py-3.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 mb-3">
-          <i class="fa-solid fa-download"></i> Download PDF via WhatsApp
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImg" src="data:," alt="">
+        <button type="button" class="icon-btn lb-prev" id="lbPrev" aria-label="Previous photo"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button type="button" class="icon-btn lb-next" id="lbNext" aria-label="Next photo"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+
+      <div class="lb-foot">
+        <div class="thumbs" id="lbThumbs"></div>
+        <a class="btn btn-whatsapp" id="lbWhatsapp" href="https://wa.me/919869719243" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Inquire About This Design
         </a>
-
-        <button onclick="closeCatalogModal()" class="text-xs text-slate-400 hover:text-slate-200">
-          Close Window
-        </button>
       </div>
     </div>
+  </dialog>
+
+  <!-- CATALOG -->
+  <dialog class="modal" id="catalogModal" aria-labelledby="catalogTitle">
+    <div class="modal-inner">
+      <button type="button" class="icon-btn modal-close" data-close aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <span class="modal-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+      <h2 class="modal-title" id="catalogTitle">Master Design Catalog</h2>
+      <p class="modal-text">1000+ high-resolution designs – GRC Jalis, Roman Columns, Cornice Trims &amp; Custom Wall Panels in PDF format.</p>
+      <a class="btn btn-gold btn-block" data-close href="https://wa.me/919869719243?text=Please%20send%20me%20the%20Master%20Product%20Catalog%20PDF." target="_blank" rel="noopener noreferrer">
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>Get PDF via WhatsApp
+      </a>
+    </div>
+  </dialog>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+    <span id="toastMsg"></span>
   </div>
 
-  <!-- CUSTOM TOAST NOTIFICATION MESSAGE -->
-  <div id="toastNotification" class="fixed top-24 right-4 z-50 bg-brand-dark/95 border border-brand-gold/50 text-slate-100 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-xl transition-all duration-300 -translate-y-10 opacity-0 pointer-events-none">
-    <div class="w-8 h-8 rounded-full bg-brand-gold/20 border border-brand-gold text-brand-gold flex items-center justify-center flex-shrink-0">
-      <i class="fa-solid fa-check text-sm"></i>
-    </div>
-    <div>
-      <h4 class="text-xs font-bold text-slate-100">Inquiry Received</h4>
-      <p id="toastMessage" class="text-[11px] text-slate-300">Thank you! Our technical team will reach out shortly.</p>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT LOGIC -->
   <script>
-    /* Navigation Menu Toggle */
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const navMenu = document.getElementById('navMenu');
-    const navLinks = document.querySelectorAll('.nav-link');
+/* Kamlesh Dhariya – site behaviour
+   No inline handlers, no innerHTML: all click handling is set up in this script. */
+'use strict';
 
-    if (mobileMenuBtn) {
-      mobileMenuBtn.addEventListener('click', () => {
-        navMenu.classList.toggle('hidden');
-      });
-    }
+(() => {
+  const WHATSAPP_NUMBER = '919869719243';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const whatsappUrl = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.add('hidden');
-      });
+  /* ---------- Header shadow on scroll ---------- */
+  const header = $('#siteHeader');
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $('#menuBtn');
+  const menu = $('#mobileMenu');
+
+  function setMenu(open) {
+    menu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    $('use', menuBtn).setAttribute('href', open ? '#i-x' : '#i-menu');
+    document.body.classList.toggle('no-scroll', open);
+  }
+
+  menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setMenu(false); });
+
+  /* ---------- Design filters ---------- */
+  const grid = $('#workGrid');
+  const chips = $$('[data-filter-btn]');
+  const CATEGORIES = new Set(chips.map((c) => c.dataset.filterBtn));
+
+  function filterGallery(category) {
+    if (!CATEGORIES.has(category)) return;
+    grid.dataset.filter = category;
+    chips.forEach((chip) => chip.setAttribute('aria-pressed', String(chip.dataset.filterBtn === category)));
+    $$('.work-card', grid).forEach((card) => {
+      card.hidden = category !== 'all' && card.dataset.category !== category;
     });
+  }
 
-    /* DESIGN PHOTO GALLERY DATASET */
-    const photoGalleryData = [
-      {
-        title: "Geometric Lattice GRC Screen",
-        subtitle: "High Strength Weather-Proof GRC Lattice Screens",
-        images: [
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop"
-        ]
-      },
-      {
-        title: "Corinthian Roman Pillar",
-        subtitle: "Bespoke RCC & GRC Capital Columns",
-        images: [
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=1200&auto=format&fit=crop"
-        ]
-      },
-      {
-        title: "Royal Exterior Wall Panels",
-        subtitle: "Lightweight FRP & GRC Architectural Facades",
-        images: [
-          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1200&auto=format&fit=crop"
-        ]
-      },
-      {
-        title: "Ornamental Roof Cornice",
-        subtitle: "High Tensile Decorative Mouldings & Trims",
-        images: [
-          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"
-        ]
-      },
-      {
-        title: "Heritage Floral Jali Motif",
-        subtitle: "Intricate Carved Ventilation Panels",
-        images: [
-          "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"
-        ]
-      },
-      {
-        title: "Temple Pre-cast RCC Dome",
-        subtitle: "Structural Temple Domes & Heavy Castings",
-        images: [
-          "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=1200&auto=format&fit=crop",
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop"
-        ]
-      }
-    ];
+  chips.forEach((chip) => chip.addEventListener('click', () => filterGallery(chip.dataset.filterBtn)));
+  $$('[data-filter-link]').forEach((link) => link.addEventListener('click', () => filterGallery(link.dataset.filterLink)));
 
-    let currentDesignIndex = 0;
-    let currentPhotoIndex = 0;
-
-    /* Open Photo Gallery Lightbox */
-    function openPhotoGallery(designIndex) {
-      currentDesignIndex = designIndex;
-      currentPhotoIndex = 0;
-
-      const gallery = photoGalleryData[designIndex];
-      document.getElementById('galleryTitle').textContent = gallery.title;
-      document.getElementById('gallerySubtitle').textContent = gallery.subtitle;
-
-      updateGalleryView();
-
-      const modal = document.getElementById('photoGalleryModal');
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+  /* ---------- Photo lists (read from data-images in the HTML) ---------- */
+  function isAllowedImage(url) {
+    try {
+      const u = new URL(url, document.baseURI);
+      return u.protocol === 'https:' || u.origin === window.location.origin;
+    } catch {
+      return false;
     }
+  }
 
-    /* Close Photo Gallery Lightbox */
-    function closePhotoGallery() {
-      const modal = document.getElementById('photoGalleryModal');
-      modal.classList.add('hidden');
-      document.body.style.overflow = 'auto';
-    }
+  function getPhotos(source) {
+    return (source.dataset.images || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s && isAllowedImage(s));
+  }
 
-    /* Render active image and thumbnails */
-    function updateGalleryView() {
-      const gallery = photoGalleryData[currentDesignIndex];
-      const activeImg = document.getElementById('activeGalleryImg');
-      const photoCounter = document.getElementById('photoCounter');
-      const thumbnailStrip = document.getElementById('thumbnailStrip');
-      const whatsappBtn = document.getElementById('galleryWhatsappBtn');
+  // Photo count badges
+  $$('[data-images]').forEach((source) => {
+    const badge = $('[data-count]', source);
+    const total = getPhotos(source).length;
+    if (!badge || total < 1) return;
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    icon.setAttribute('class', 'ico');
+    icon.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', '#i-image');
+    icon.append(use);
+    badge.replaceChildren(icon, document.createTextNode(String(total)));
+  });
 
-      activeImg.src = gallery.images[currentPhotoIndex];
-      photoCounter.textContent = `${currentPhotoIndex + 1} / ${gallery.images.length}`;
+  /* ---------- Photo viewer ---------- */
+  const lightbox = $('#lightbox');
+  const lbImg = $('#lbImg');
+  const lbTitle = $('#lbTitle');
+  const lbSub = $('#lbSub');
+  const lbCount = $('#lbCount');
+  const lbThumbs = $('#lbThumbs');
+  const lbPrev = $('#lbPrev');
+  const lbNext = $('#lbNext');
+  const lbWhatsapp = $('#lbWhatsapp');
 
-      // Update WhatsApp link with active photo details
-      const encodedMsg = encodeURIComponent(`Hello Kamlesh Dhariya Team, I am inquiring about design: ${gallery.title} (Photo #${currentPhotoIndex + 1}).`);
-      whatsappBtn.href = `https://wa.me/919869719243?text=${encodedMsg}`;
+  let photos = [];
+  let thumbs = [];
+  let current = 0;
+  let title = '';
 
-      // Render thumbnails
-      thumbnailStrip.innerHTML = gallery.images.map((imgUrl, idx) => `
-        <button onclick="selectGalleryImage(${idx})" class="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 ${idx === currentPhotoIndex ? 'border-brand-gold scale-105 opacity-100 shadow-lg' : 'border-white/10 opacity-50 hover:opacity-100'}">
-          <img src="${imgUrl}" class="w-full h-full object-cover">
-        </button>
-      `).join('');
-    }
+  function openGallery(source) {
+    photos = getPhotos(source);
+    if (!photos.length) return;
 
-    /* Next Photo */
-    function nextGalleryImage() {
-      const gallery = photoGalleryData[currentDesignIndex];
-      currentPhotoIndex = (currentPhotoIndex + 1) % gallery.images.length;
-      updateGalleryView();
-    }
+    title = source.dataset.title || 'Design Gallery';
+    lbTitle.textContent = title;
+    lbSub.textContent = source.dataset.subtitle || '';
+    lbPrev.hidden = lbNext.hidden = photos.length < 2;
 
-    /* Prev Photo */
-    function prevGalleryImage() {
-      const gallery = photoGalleryData[currentDesignIndex];
-      currentPhotoIndex = (currentPhotoIndex - 1 + gallery.images.length) % gallery.images.length;
-      updateGalleryView();
-    }
-
-    /* Select specific thumbnail */
-    function selectGalleryImage(idx) {
-      currentPhotoIndex = idx;
-      updateGalleryView();
-    }
-
-    /* Keyboard Navigation support */
-    document.addEventListener('keydown', (e) => {
-      const modal = document.getElementById('photoGalleryModal');
-      if (!modal.classList.contains('hidden')) {
-        if (e.key === 'ArrowRight') nextGalleryImage();
-        if (e.key === 'ArrowLeft') prevGalleryImage();
-        if (e.key === 'Escape') closePhotoGallery();
-      }
+    thumbs = photos.map((src, i) => {
+      const btn = document.createElement('button');
+      const img = document.createElement('img');
+      btn.type = 'button';
+      btn.className = 'thumb';
+      btn.setAttribute('aria-label', `Show photo ${i + 1}`);
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      btn.append(img);
+      btn.addEventListener('click', () => showPhoto(i));
+      return btn;
     });
+    lbThumbs.replaceChildren(...thumbs);
 
-    /* Gallery Category Filtering */
-    function filterGallery(category) {
-      const items = document.querySelectorAll('.gallery-item');
-      const tabs = document.querySelectorAll('.filter-tab');
+    showPhoto(0);
+    lightbox.showModal();
+    document.body.classList.add('no-scroll');
+  }
 
-      tabs.forEach(tab => {
-        tab.classList.remove('bg-brand-gold', 'text-black', 'shadow-md');
-        tab.classList.add('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
-      });
+  function showPhoto(index) {
+    current = (index + photos.length) % photos.length;
+    const n = current + 1;
 
-      if (window.event && window.event.target) {
-        window.event.target.classList.remove('bg-white/5', 'text-slate-300', 'border', 'border-white/10');
-        window.event.target.classList.add('bg-brand-gold', 'text-black', 'shadow-md');
-      }
+    lbImg.classList.add('is-loading');
+    lbImg.src = photos[current];
+    lbImg.alt = `${title} – photo ${n} of ${photos.length}`;
+    lbCount.textContent = `${n} / ${photos.length}`;
+    lbWhatsapp.href = whatsappUrl(`Hello Kamlesh Dhariya Team, I am inquiring about design: ${title} (Photo #${n}).`);
 
-      items.forEach(item => {
-        if (category === 'all' || item.classList.contains(category)) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
+    thumbs.forEach((t, i) => t.setAttribute('aria-current', String(i === current)));
+    thumbs[current].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+    if (photos.length > 1) new Image().src = photos[(current + 1) % photos.length]; // preload next
+  }
+
+  lbImg.addEventListener('load', () => lbImg.classList.remove('is-loading'));
+  lbImg.addEventListener('error', () => lbImg.classList.remove('is-loading'));
+  lbPrev.addEventListener('click', () => showPhoto(current - 1));
+  lbNext.addEventListener('click', () => showPhoto(current + 1));
+  lightbox.addEventListener('close', () => document.body.classList.remove('no-scroll'));
+  lightbox.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') showPhoto(current + 1);
+    if (e.key === 'ArrowLeft') showPhoto(current - 1);
+  });
+
+  // Swipe on touch screens
+  let touchX = null;
+  const stage = $('#lbStage');
+  stage.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50 && photos.length > 1) showPhoto(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- Catalog modal ---------- */
+  const catalog = $('#catalogModal');
+  catalog.addEventListener('click', (e) => { if (e.target === catalog) catalog.close(); }); // backdrop click
+
+  $$('[data-close]').forEach((el) => el.addEventListener('click', () => el.closest('dialog').close()));
+
+  /* ---------- One click handler for gallery + catalog openers ---------- */
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-open]');
+    if (opener) {
+      const ref = opener.dataset.open;
+      const source = ref ? document.getElementById(ref) : opener.closest('[data-images]');
+      if (source) openGallery(source);
+      return;
     }
+    if (e.target.closest('[data-catalog]')) catalog.showModal();
+  });
 
-    /* Modal Controls */
-    function openCatalogModal() {
-      document.getElementById('catalogModal').classList.remove('hidden');
-    }
+  /* ---------- Toast ---------- */
+  const toast = $('#toast');
+  let toastTimer;
+  function showToast(message) {
+    $('#toastMsg').textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 4000);
+  }
 
-    function closeCatalogModal() {
-      document.getElementById('catalogModal').classList.add('hidden');
-    }
+  /* ---------- Inquiry form → WhatsApp ---------- */
+  const form = $('#inquiryForm');
+  const phoneInput = $('#fPhone');
+  const submitBtn = $('button[type="submit"]', form);
 
-    /* Marquee Continuous Motion Control */
-    function toggleMarqueePlay() {
-      const track = document.getElementById('projectsTrack');
-      const pauseIcon = document.getElementById('pauseIcon');
-      const pauseBtnText = document.getElementById('pauseBtnText');
+  // Strip control characters, collapse whitespace, cap length
+  const clean = (value, max) => String(value)
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, max);
 
-      if (track.classList.contains('paused')) {
-        track.classList.remove('paused');
-        pauseIcon.className = 'fa-solid fa-pause text-brand-gold';
-        pauseBtnText.textContent = 'Pause Motion';
-      } else {
-        track.classList.add('paused');
-        pauseIcon.className = 'fa-solid fa-play text-brand-gold';
-        pauseBtnText.textContent = 'Resume Motion';
-      }
-    }
+  phoneInput.addEventListener('input', () => phoneInput.setCustomValidity(''));
 
-    /* Custom Toast Notification */
-    function showToast(message) {
-      const toast = document.getElementById('toastNotification');
-      const toastMsg = document.getElementById('toastMessage');
-      if (message) toastMsg.textContent = message;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
 
-      toast.classList.remove('-translate-y-10', 'opacity-0', 'pointer-events-none');
-      toast.classList.add('translate-y-0', 'opacity-100');
+    const name = clean($('#fName').value, 80);
+    const phone = clean(phoneInput.value, 20);
+    const type = clean($('#fType').value, 60);
+    const details = clean($('#fDetails').value, 1000);
+    const digits = phone.replace(/\D/g, '');
 
-      setTimeout(() => {
-        toast.classList.add('-translate-y-10', 'opacity-0', 'pointer-events-none');
-        toast.classList.remove('translate-y-0', 'opacity-100');
-      }, 4000);
-    }
+    phoneInput.setCustomValidity(digits.length >= 10 && digits.length <= 13 ? '' : 'Please enter a valid 10-digit mobile number.');
+    if (!name) $('#fName').value = '';
+    if (!form.reportValidity()) return;
 
-    /* Form Submit Handler */
-    function handleFormSubmit(e) {
-      e.preventDefault();
-      showToast('Thank you! Your inquiry has been submitted. Our technical team will reach out shortly.');
-      e.target.reset();
-    }
+    const message = [
+      'Hello Kamlesh Dhariya Team, I would like a quote.',
+      `Name: ${name}`,
+      `Mobile: ${phone}`,
+      `Work type: ${type}`,
+      details && `Details: ${details}`,
+    ].filter(Boolean).join('\n');
+
+    window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer');
+    showToast('Opening WhatsApp – just tap Send to share your inquiry.');
+    form.reset();
+
+    // Prevent accidental double submits
+    submitBtn.disabled = true;
+    setTimeout(() => { submitBtn.disabled = false; }, 3000);
+  });
+
+  /* ---------- Footer year ---------- */
+  $('#year').textContent = String(new Date().getFullYear());
+})();
   </script>
 </body>
 </html>
